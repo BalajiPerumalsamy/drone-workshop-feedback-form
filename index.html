@@ -142,7 +142,8 @@ form.addEventListener("submit", async e => {
     else if (result.status === "duplicate") toast("You have already submitted your feedback.", true);
     else throw new Error(result.message);
   } catch (err) {
-    toast("Could not submit your feedback. Please check your internet and try again.", true);
+    console.error(err);
+    toast("Could not submit your feedback. Please try again. (" + err.message + ")", true);
   }
   button.disabled = false;
   button.textContent = "Submit";
